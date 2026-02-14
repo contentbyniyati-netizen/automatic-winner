@@ -1,0 +1,274 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Varun, Will You Be My Valentine?</title><style>
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: "Comic Sans MS", "Comic Sans", cursive;
+    background: radial-gradient(circle at center, #000000, #1a1a2e 60%, #000000);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+/* CINEMATIC DARK OVERLAY */
+#cinematic-overlay {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle, transparent 40%, rgba(0,0,0,0.85));
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* HEARTS CONTAINER */
+#hearts-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9998;
+}
+
+/* DRAMATIC INTRO */
+#intro {
+    position: fixed;
+    inset: 0;
+    background: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-size: 36px;
+    letter-spacing: 2px;
+    z-index: 10000;
+    animation: introFade 5s forwards;
+}
+
+@keyframes introFade {
+    0% { opacity: 0; }
+    20% { opacity: 1; }
+    70% { opacity: 1; }
+    100% { opacity: 0; visibility: hidden; }
+}
+
+.card {
+    position: relative;
+    z-index: 5;
+    backdrop-filter: blur(25px);
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 30px;
+    padding: 60px;
+    text-align: center;
+    box-shadow: 0 0 80px rgba(255, 0, 100, 0.4);
+    max-width: 600px;
+    opacity: 0;
+    transform: scale(0.8);
+    animation: dramaticAppear 2s ease 4.5s forwards;
+}
+
+@keyframes dramaticAppear {
+    to { opacity: 1; transform: scale(1); }
+}
+
+h1 {
+    font-size: 34px;
+    text-shadow: 0 0 20px rgba(255,0,120,0.8);
+}
+
+/* ANIMATED NAME */
+.name {
+    display: inline-block;
+    background: linear-gradient(90deg, #ff0040, #ff99cc, #ff0040);
+    background-size: 300% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: epicShine 4s linear infinite;
+}
+
+@keyframes epicShine {
+    to { background-position: 300% center; }
+}
+
+button {
+    padding: 16px 36px;
+    margin: 25px;
+    border: none;
+    border-radius: 50px;
+    font-size: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.yes {
+    background: #ff0040;
+    color: white;
+    animation: intensePulse 1.2s infinite;
+}
+
+@keyframes intensePulse {
+    0% { box-shadow: 0 0 15px #ff0040; transform: scale(1); }
+    50% { box-shadow: 0 0 50px #ff0040, 0 0 80px #ff66a3; transform: scale(1.1); }
+    100% { box-shadow: 0 0 15px #ff0040; transform: scale(1); }
+}
+
+.no {
+    background: #444;
+    color: white;
+}
+
+#message {
+    margin-top: 30px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* HEARTS */
+.heart {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    background: rgba(255,255,255,0.25);
+    transform: rotate(45deg);
+    animation: floatUp linear infinite;
+}
+
+.heart::before,
+.heart::after {
+    content: '';
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    background: inherit;
+    border-radius: 50%;
+}
+
+.heart::before { top: -12px; }
+.heart::after { left: -12px; }
+
+@keyframes floatUp {
+    0% { transform: translateY(120vh) rotate(45deg); opacity: 0; }
+    20% { opacity: 1; }
+    100% { transform: translateY(-20vh) rotate(45deg); opacity: 0; }
+}
+
+.redHeart { background: rgba(255,0,0,0.95) !important; }
+
+.cracked {
+    background: repeating-linear-gradient(45deg, white 2px, transparent 4px);
+}
+
+.shatter { animation: explode 1s forwards; }
+
+@keyframes explode {
+    to { transform: translateY(100px) rotate(200deg) scale(0); opacity: 0; }
+}
+
+/* CONFETTI */
+.confetti {
+    position: fixed;
+    width: 12px;
+    height: 12px;
+    top: -20px;
+    z-index: 10001;
+    animation: confettiFall 4s linear forwards;
+}
+
+@keyframes confettiFall {
+    to { transform: translateY(120vh) rotate(1080deg); opacity: 0; }
+}
+
+</style></head><body><div id="cinematic-overlay"></div>
+<div id="hearts-container"></div><div id="intro">
+    The moment you have been waiting for is here..
+</div><audio autoplay loop>
+    <source src="baby-one-more-time-tenacious-d.mp3" type="audio/mpeg">
+</audio><div class="card">
+    <h1><span class="name">Varun</span>, will you be my Valentine? ❤️</h1>
+    <button class="yes" onclick="sayYes()">Yes</button>
+    <button class="no" id="noBtn" onclick="sayNo()">No</button>
+    <div id="message"></div>
+</div><script>
+
+const heartContainer = document.getElementById("hearts-container");
+
+function generateHearts(colorClass = "") {
+    heartContainer.innerHTML = "";
+    for (let i = 0; i < 40; i++) {
+        let heart = document.createElement("div");
+        heart.className = "heart " + colorClass;
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+        heartContainer.appendChild(heart);
+    }
+}
+
+generateHearts();
+
+let noClickCount = 0;
+let noBtn = document.getElementById("noBtn");
+
+function screenFlash(color) {
+    const flash = document.createElement("div");
+    flash.style.position = "fixed";
+    flash.style.inset = "0";
+    flash.style.background = color;
+    flash.style.opacity = "0.6";
+    flash.style.zIndex = "10002";
+    document.body.appendChild(flash);
+    setTimeout(() => flash.remove(), 200);
+}
+
+function sayYes() {
+    screenFlash("red");
+
+    document.getElementById("message").innerText =
+        "Congratulations, you have won a lifetime supply of snoogles!";
+
+    generateHearts("redHeart");
+    createConfetti();
+}
+
+function sayNo() {
+    screenFlash("white");
+
+    noClickCount++;
+    document.getElementById("message").innerText =
+        "Error 404. Please think this through and try again.";
+
+    document.querySelectorAll(".heart").forEach(h => {
+        h.classList.add("cracked");
+        setTimeout(() => h.classList.add("shatter"), 200);
+    });
+
+    if (noClickCount >= 1) {
+        noBtn.onmouseover = moveNoButton;
+    }
+}
+
+function moveNoButton() {
+    let x = Math.random() * (window.innerWidth - 150);
+    let y = Math.random() * (window.innerHeight - 80);
+    noBtn.style.position = "fixed";
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+function createConfetti() {
+    for (let i = 0; i < 150; i++) {
+        let confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.backgroundColor =
+            "hsl(" + Math.random() * 360 + ", 100%, 50%)";
+        confetti.style.animationDuration = (3 + Math.random() * 2) + "s";
+        document.body.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 4000);
+    }
+}
+
+</script></body>
+</html>
